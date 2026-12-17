@@ -129,6 +129,8 @@ class TextChunker:
         chunks = []
         chunk_index = 0
         current_position = 0
+        start_char = 0
+        stride = self.chunk_size - self.overlap_size
 
         while current_position < len(words):
             # Calculate chunk boundaries
@@ -139,9 +141,9 @@ class TextChunker:
             chunk_words = words[chunk_start:chunk_end]
             chunk_text = self._reconstruct_text(chunk_words)
 
-            # Calculate character offsets (approximate)
-            start_char = len(" ".join(words[:chunk_start])) if chunk_start > 0 else 0
-            end_char = len(" ".join(words[:chunk_end]))
+            # Offsets use the normalized text. The start of a noninitial
+            # chunk is the length of the prefix before its separating space.
+            end_char = start_char + len(chunk_text) + (1 if chunk_start > 0 else 0)
 
             # Calculate overlaps
             overlap_with_previous = min(self.overlap_size, chunk_start) if chunk_start > 0 else 0
@@ -164,13 +166,16 @@ class TextChunker:
             )
             chunks.append(chunk)
 
-            # Move to next chunk position (with overlap)
-            current_position += self.chunk_size - self.overlap_size
-            chunk_index += 1
-
             # Break if we've processed all words
             if chunk_end >= len(words):
                 break
+
+            next_position = current_position + stride
+            start_char += len(" ".join(words[current_position:next_position]))
+            if current_position > 0:
+                start_char += 1
+            current_position = next_position
+            chunk_index += 1
 
         logger.info(f"Chunked paper {arxiv_id}: {len(words)} words -> {len(chunks)} chunks")
 
