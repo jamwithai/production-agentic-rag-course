@@ -474,7 +474,7 @@ Bot: ❌ Error processing your question:
 - [ ] **Interactive buttons work** - Can click inline keyboard buttons
 - [ ] **Long responses split correctly** - Messages don't exceed Telegram limit
 - [ ] **Markdown formatting works** - Bold, italics, links render correctly
-- [ ] **Langfuse shows traces** - Check http://localhost:3000 for Telegram events
+- [ ] **Langfuse shows traces** - Check http://localhost:3001 for Telegram events
 - [ ] **Typing indicator shows** - "Bot is typing..." appears during processing
 - [ ] **Error messages are friendly** - No stack traces exposed to user
 
