@@ -239,7 +239,7 @@ uv run jupyter notebook notebooks/week2/week2_arxiv_integration.ipynb
 
 **Search Infrastructure Components:**
 - **OpenSearch Service**: `src/services/opensearch/` - Professional search service implementation
-- **Search API**: `src/routers/search.py` - Search API endpoints with BM25 scoring
+- **Search API**: `src/routers/hybrid_search.py` - Search API endpoints with BM25 scoring
 - **Learning Materials**: `notebooks/week3/` - Complete OpenSearch integration guide
 - **Quality Metrics**: Precision, recall, and relevance scoring
 
@@ -357,7 +357,7 @@ uv run python gradio_launcher.py
 - **Langfuse Service**: `src/services/langfuse/` - Complete tracing integration with RAG-specific metrics
 - **Cache Service**: `src/services/cache/` - Redis client with exact-match caching and graceful fallback
 - **Updated Endpoints**: `src/routers/ask.py` - Integrated tracing and caching middleware
-- **Docker Config**: `docker-compose.yml` - Added Redis service and Langfuse local instance
+- **Docker Config**: `compose.yml` - Added Redis service and Langfuse local instance
 - **Learning Materials**: `notebooks/week6/` - Complete monitoring and caching implementation guide
 
 ### **📓 Setup Guide**
@@ -453,7 +453,7 @@ cp .env.example .env
 ```
 arxiv-paper-curator/
 ├── src/                    # Main application code
-│   ├── routers/            # API endpoints (search, ask, papers)
+│   ├── routers/            # API endpoints (search, ask, agentic)
 │   ├── services/           # Business logic (opensearch, ollama, agents, cache)
 │   ├── models/             # Database models (SQLAlchemy)
 │   ├── schemas/            # Pydantic validation schemas
