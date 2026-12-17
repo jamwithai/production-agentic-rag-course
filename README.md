@@ -134,7 +134,7 @@ docker compose up --build -d
 |---------|-----|---------|
 | **API Documentation** | http://localhost:8000/docs | Interactive API testing |
 | **Gradio RAG Interface** | http://localhost:7861 | User-friendly chat interface |
-| **Langfuse Dashboard** | http://localhost:3000 | RAG pipeline monitoring & tracing |
+| **Langfuse Dashboard** | http://localhost:3001 | RAG pipeline monitoring & tracing |
 | **Airflow Dashboard** | http://localhost:8080 | Workflow management |
 | **OpenSearch Dashboards** | http://localhost:5601 | Hybrid search engine UI |
 
