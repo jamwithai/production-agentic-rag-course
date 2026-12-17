@@ -469,10 +469,11 @@ arxiv-paper-curator/
 | Endpoint | Method | Description | Week |
 |----------|--------|-------------|------|
 | `/health` | GET | Service health check | Week 1 |
-| `/api/v1/papers` | GET | List stored papers | Week 2 |
-| `/api/v1/papers/{id}` | GET | Get specific paper | Week 2 |
-| `/api/v1/search` | POST | BM25 keyword search | Week 3 |
 | `/api/v1/hybrid-search/` | POST | Hybrid search (BM25 + Vector) | **Week 4** |
+| `/api/v1/ask` | POST | Answer a question using retrieved papers | Week 5 |
+| `/api/v1/stream` | POST | Stream an answer using retrieved papers | Week 5 |
+| `/api/v1/ask-agentic` | POST | Answer a question using the agentic RAG workflow | Week 7 |
+| `/api/v1/feedback` | POST | Submit feedback on an agentic RAG response | Week 7 |
 
 **API Documentation:** Visit http://localhost:8000/docs for interactive API explorer
 
